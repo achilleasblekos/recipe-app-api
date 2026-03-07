@@ -1,8 +1,10 @@
 """
 Test for models.
 """
-from django.test import TestCase
+
 from django.contrib.auth import get_user_model
+from django.test import TestCase
+
 
 class ModelTests(TestCase):
     """Test models."""
@@ -13,23 +15,26 @@ class ModelTests(TestCase):
         password = 'testpass123'
         user = get_user_model().objects.create_user(
             email=email,
-            password=password
+            password=password,
         )
+
         self.assertEqual(user.email, email)
         self.assertTrue(user.check_password(password))
 
     def test_new_user_email_normalized(self):
         """Test the email for a new user is normalized."""
         sample_emails = [
-        ['test1@EXAMPLE.com', 'test1@example.com'],
-        ['TEST2@EXAMPLE.com', 'test2@example.com'],
-        ['Test3@Example.com', 'test3@example.com'],
-    ]
+            ('test1@EXAMPLE.com', 'test1@example.com'),
+            ('TEST2@EXAMPLE.com', 'test2@example.com'),
+            ('Test3@Example.com', 'test3@example.com'),
+        ]
+
         for email, expected in sample_emails:
             user = get_user_model().objects.create_user(
                 email=email,
-                password='testpass123'
+                password='testpass123',
             )
+
             self.assertEqual(user.email, expected)
 
     def test_new_user_without_email_raises_error(self):
@@ -43,8 +48,9 @@ class ModelTests(TestCase):
         password = 'adminpass123'
         user = get_user_model().objects.create_superuser(
             email=email,
-            password=password
+            password=password,
         )
+
         self.assertEqual(user.email, email)
         self.assertTrue(user.check_password(password))
         self.assertTrue(user.is_staff)
