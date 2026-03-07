@@ -14,6 +14,8 @@ RUN python -m venv /py && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         postgresql-client \
+        libpq5 && \
+    apt-get install -y --no-install-recommends \
         build-essential \
         libpq-dev && \
     /py/bin/pip install -r /tmp/requirements.txt && \
